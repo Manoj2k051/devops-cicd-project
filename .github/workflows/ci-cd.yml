@@ -1,0 +1,28 @@
+
+name: CI-CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    name: Test Web Application
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Verify HTML File
+        run: test -f index.html
+
+      - name: Check HTML Content
+        run: grep -q "Automated CI/CD Pipeline" index.html
+
+      - name: Pipeline Success
+        run: echo "CI pipeline completed successfully!"
